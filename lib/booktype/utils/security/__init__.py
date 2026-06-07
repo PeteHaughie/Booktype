@@ -50,7 +50,7 @@ def has_perm(user, to_do, book=None):
         if default_role:
             permissions += [p for p in default_role.permissions.all()]
 
-        if user.is_authenticated():
+        if user.is_authenticated:
             if book:
                 bookroles = user.roles.filter(book=book)
                 for bookrole in bookroles:
@@ -75,7 +75,7 @@ def get_user_permissions(user, book):
     if default_role:
         permissions += [p.key_name for p in default_role.permissions.all()]
 
-    if user.is_authenticated():
+    if user.is_authenticated:
         bookroles = user.roles.filter(book=book)
         for bookrole in bookroles:
             permissions += [
@@ -338,7 +338,7 @@ def get_user_security_for_group(user, group):
     bs = BookiSecurity(user)
     bs.is_group_owner = group.owner == user
 
-    if user.is_authenticated():
+    if user.is_authenticated:
         for s in BookiPermission.objects.filter(user=user, group=group):
             bs.group_permissions.append(s.permission)
     return bs
@@ -361,14 +361,14 @@ def get_user_security_for_book(user, book):
     bs = BookiSecurity(user)
     bs.is_book_owner = user == book.owner
 
-    if user.is_authenticated():
+    if user.is_authenticated:
         for s in BookiPermission.objects.filter(user=user, book=book):
             bs.book_permissions.append(s.permission)
 
     if book.group:
         bs.is_group_owner = book.group.owner == user
         _u = user
-        if user.is_authenticated():
+        if user.is_authenticated:
             for s in BookiPermission.objects.filter(user=_u, group=book.group):
                 bs.group_permissions.append(s.permission)
 

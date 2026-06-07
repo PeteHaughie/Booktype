@@ -3,7 +3,7 @@ import json
 from rest_framework import status
 
 from django.test import TestCase
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.contrib.auth.models import User
 
 

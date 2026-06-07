@@ -16,7 +16,7 @@
 
 from rest_framework import status
 
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 
 from booktype.tests import TestCase
 from booktype.tests.factory_models import (UserFactory, BookFactory, BookVersionFactory, ChapterFactory,

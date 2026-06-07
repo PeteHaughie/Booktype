@@ -15,12 +15,10 @@
 # along with Booktype.  If not, see <http://www.gnu.org/licenses/>.
 
 import os
-import celery
-import celery.result
 import logging
 
 from uuid import uuid4
-from celery import group
+from celery import Task as CeleryTask, current_task, group, shared_task
 from celery.result import allow_join_result
 
 from booktype.convert import loader
@@ -33,9 +31,9 @@ from . import utils
 logger = logging.getLogger("booktype.apps.convert")
 
 
-class Task(celery.Task):
+class Task(CeleryTask):
     def __init__(self):
-        celery.Task.__init__(self)
+        super(Task, self).__init__()
         os.putenv("LC_ALL", "en_US.UTF-8")
         self.converters = loader.find_all(
             module_names=utils.get_converter_module_names())
@@ -45,7 +43,7 @@ def task(func):
     """
     Default decorator for all task functions.
     """
-    @celery.task(base=Task, name=func.__name__)
+    @shared_task(base=Task, name=func.__name__)
     def decorated_func(request, *args, **kwargs):
         return func(request, *args, **kwargs)
     return decorated_func
@@ -56,10 +54,10 @@ def convert_one(*args, **kwargs):
     """Runs one conversion with the specified arguments."""
 
     def callback(meta):
-        celery.current_task.update_state(state="PROGRESS", meta=meta)
+        current_task.update_state(state="PROGRESS", meta=meta)
 
     kwargs.update({
-        "converters": celery.current_task.converters,
+        "converters": current_task.converters,
         "callback": callback,
     })
 
@@ -102,7 +100,7 @@ def convert(request_data, base_path):
     assets.add_files(request_data.files)
 
     subtasks = []
-    for (name, output) in request_data.outputs.iteritems():
+    for (name, output) in request_data.outputs.items():
         sandbox_path = os.path.join(base_path, name)
         output_path = os.path.join(sandbox_path, output.output)
 
@@ -129,8 +127,8 @@ def convert(request_data, base_path):
     with allow_join_result():
         result.join(propagate=False)
 
-    subtasks_info = {async.task_id: async for async in result.children}
-    celery.current_task.update_state(state="PROGRESS", meta=subtasks_info)
+    subtasks_info = {task.task_id: task for task in result.children}
+    current_task.update_state(state="PROGRESS", meta=subtasks_info)
 
     return subtasks_info
 

@@ -20,7 +20,7 @@ from django.contrib.auth.admin import UserAdmin as AuthUserAdmin
 
 from booktype.apps.account.models import UserProfile
 
-import models
+from . import models
 
 
 class UserProfileInline(admin.StackedInline):

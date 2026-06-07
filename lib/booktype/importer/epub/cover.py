@@ -134,7 +134,7 @@ def get_cover_html(book):
 
 def is_valid_cover(item):
     from PIL import Image
-    from StringIO import StringIO
+    from io import BytesIO
 
     if item.media_type not in ebooklib.epub.IMAGE_MEDIA_TYPES:
         return False, "unsupporter media type: {}".format(item.media_type)
@@ -144,7 +144,7 @@ def is_valid_cover(item):
     if len(content) > MAX_CONTENT_SIZE:
         return False, "image content too big"
 
-    image = Image.open(StringIO(content))
+    image = Image.open(BytesIO(content))
 
     dpi = image.info.get("dpi")
     width, height = image.size

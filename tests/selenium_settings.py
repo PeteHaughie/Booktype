@@ -110,17 +110,17 @@ TEMPLATE_CONTEXT_PROCESSORS = (
     "django.core.context_processors.csrf"
 )
 
-MIDDLEWARE_CLASSES = (
+MIDDLEWARE = (
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.middleware.transaction.TransactionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'booktype.apps.core.middleware.StrictAuthentication',
     'booktype.apps.core.middleware.SecurityMiddleware',
 )
+MIDDLEWARE_CLASSES = MIDDLEWARE
 
 
 TEMPLATE_DIRS = (
@@ -153,6 +153,7 @@ INSTALLED_APPS = (
     'booktype.apps.convert',
     'booktype.apps.edit',
     'booktype.apps.account',
+    'booktype.apps.export',
 
     # to be removed
     'booki.messaging',

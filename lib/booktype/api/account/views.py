@@ -4,7 +4,7 @@ from rest_framework import viewsets
 from rest_framework import mixins
 from rest_framework.views import APIView
 from rest_framework.response import Response
-from rest_framework.decorators import detail_route
+from rest_framework.decorators import action
 
 from .serializers import UserSerializer, DetailedUserSerializer
 
@@ -44,7 +44,7 @@ class UserViewSet(
     serializer_class = UserSerializer
     filter_class = UserFilter
 
-    @detail_route(url_path='session-token', permission_classes=[IsAdminOrIsSelf])
+    @action(detail=True, url_path='session-token', permission_classes=[IsAdminOrIsSelf])
     def session_token(self, request, pk=None):
         """
         Returns a login token to be used to authenticate into the booktype

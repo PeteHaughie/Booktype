@@ -1,6 +1,6 @@
 from rest_framework import status
 
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 
 from booktype.tests import TestCase
 from booktype.tests.factory_models import UserFactory, BookGroupFactory, BookFactory
@@ -13,14 +13,16 @@ class FrontpageTest(TestCase):
 
         self.dispatcher = reverse('portal:frontpage')
         self.user = UserFactory()
+        self.member = UserFactory()
 
         # setup for groups
-        BookGroupFactory(members=(0, 1))
+        BookGroupFactory(members=(self.user, self.member))
 
         # setup for books
         BookFactory()
 
     def tearDown(self):
+        self.member.delete()
         self.user.delete()
 
     def test_frontpage(self):

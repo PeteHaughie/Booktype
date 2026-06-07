@@ -24,6 +24,8 @@ from .views import (
 from .views import upload_attachment, upload_cover, cover
 from booktype.apps.core.views import staticattachment
 
+app_name = 'edit'
+
 urlpatterns = [
     url(r'^_upload/$', upload_attachment, name='upload_attachment'),
     url(r'^_upload_cover/$', upload_cover, name='upload_cover'),

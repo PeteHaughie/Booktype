@@ -8,6 +8,8 @@ from ..editor import views as editor_views
 from ..themes import views as themes_views
 from ..core import views as core_views
 
+app_name = 'v1'
+
 router = routers.DefaultRouter()
 router.register(r'users', account_views.UserViewSet)
 router.register(r'books', editor_views.BookViewSet)

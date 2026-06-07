@@ -10,12 +10,12 @@ from booki.editor.models import BookiGroup
 from booktype.utils import misc
 from booktype.apps.core.forms import BaseBooktypeForm
 
-from widgets import RemovableImageWidget
+from .widgets import RemovableImageWidget
 
 
 class SpanErrorList(ErrorList):
-    def __unicode__(self):
-        return unicode(self.as_spans())
+    def __str__(self):
+        return str(self.as_spans())
 
     def as_spans(self):
         return "<span style='color: red'>%s</span>" % (
@@ -72,7 +72,7 @@ class BaseGroupForm(BaseBooktypeForm, forms.ModelForm):
                 misc.set_group_image("{}_small".format(group_id), group_image, 18, 18)
         except Exception as err:
             # TODO: we should do something here
-            print err
+            print(err)
 
 
 class GroupCreateForm(BaseGroupForm):

@@ -2,6 +2,7 @@
 from __future__ import unicode_literals
 
 from django.db import models, migrations
+import django.db.models.deletion
 import booki.messaging.models
 
 
@@ -39,8 +40,8 @@ class Migration(migrations.Migration):
             name='Following',
             fields=[
                 ('id', models.AutoField(verbose_name='ID', serialize=False, auto_created=True, primary_key=True)),
-                ('follower', models.ForeignKey(related_name=b'follower', verbose_name='follower', to='messaging.Endpoint')),
-                ('target', models.ForeignKey(related_name=b'target', verbose_name='target', to='messaging.Endpoint')),
+                ('follower', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='follower', verbose_name='follower', to='messaging.Endpoint')),
+                ('target', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='target', verbose_name='target', to='messaging.Endpoint')),
             ],
             options={
                 'verbose_name': 'Following',
@@ -57,7 +58,7 @@ class Migration(migrations.Migration):
                 ('attachment', models.FileField(upload_to=booki.messaging.models.uploadAttachmentTo, max_length=2500, verbose_name='attachment')),
                 ('snippet', models.TextField(verbose_name='snippet')),
                 ('context_url', models.TextField(verbose_name='context')),
-                ('sender', models.ForeignKey(verbose_name='sender', to='messaging.Endpoint')),
+                ('sender', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, verbose_name='sender', to='messaging.Endpoint')),
             ],
             options={
                 'verbose_name': 'Post',
@@ -70,8 +71,8 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.AutoField(verbose_name='ID', serialize=False, auto_created=True, primary_key=True)),
                 ('timestamp', models.DateTimeField(verbose_name='timestamp')),
-                ('endpoint', models.ForeignKey(verbose_name='endpoint', to='messaging.Endpoint')),
-                ('post', models.ForeignKey(verbose_name='post', to='messaging.Post')),
+                ('endpoint', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, verbose_name='endpoint', to='messaging.Endpoint')),
+                ('post', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, verbose_name='post', to='messaging.Post')),
             ],
             options={
                 'verbose_name': 'Post appearance',
@@ -82,7 +83,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='endpoint',
             name='config',
-            field=models.ForeignKey(null=True, blank=True, to='messaging.EndpointConfig', unique=True),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, null=True, blank=True, to='messaging.EndpointConfig', unique=True),
             preserve_default=True,
         ),
     ]

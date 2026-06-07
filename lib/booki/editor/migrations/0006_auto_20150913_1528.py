@@ -30,7 +30,7 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='publishwizzard',
             name='wizz_options',
-            field=models.TextField(default=b'', verbose_name='wizard options'),
+            field=models.TextField(default='', verbose_name='wizard options'),
             preserve_default=True,
         ),
         migrations.AlterField(

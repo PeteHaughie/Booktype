@@ -2,6 +2,7 @@
 from __future__ import unicode_literals
 
 from django.db import models, migrations
+import django.db.models.deletion
 from django.conf import settings
 
 
@@ -17,7 +18,7 @@ class Migration(migrations.Migration):
             name='BookRole',
             fields=[
                 ('id', models.AutoField(verbose_name='ID', serialize=False, auto_created=True, primary_key=True)),
-                ('book', models.ForeignKey(verbose_name='book', to='editor.Book')),
+                ('book', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, verbose_name='book', to='editor.Book')),
                 ('members', models.ManyToManyField(related_name='roles', null=True, verbose_name='users', to=settings.AUTH_USER_MODEL, blank=True)),
             ],
             options={
@@ -61,7 +62,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='bookrole',
             name='role',
-            field=models.ForeignKey(verbose_name='role', to='core.Role'),
+            field=models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, verbose_name='role', to='core.Role'),
             preserve_default=True,
         ),
     ]

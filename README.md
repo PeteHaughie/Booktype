@@ -8,12 +8,32 @@ Booktype is built on the [Django](https://github.com/django/django) web framewor
 The Booktype user interface is being [translated into many languages](https://www.transifex.com/sourcefabric/booktype) by our [community of contributors](https://github.com/booktype/Booktype/blob/master/AUTHORS.txt). Your help with development or translation is always welcome!
 
 
+Current development status
+--------------------------
+
+The current codebase targets Python 3 and Django 2.2 LTS.
+
+- Python: `>=3.6` (`setup.py` currently advertises 3.6-3.8)
+- Django: `>=2.2,<3.0`
+- API schema tooling: `drf-yasg`
+- Test status: the repository test entrypoint `tests/start_tests.sh` passes in the Python 3 development environment used for this migration work
+
+
 Installation
 ------------
 
 Installation instructions for Booktype on GNU/Linux and OS X can be found in the [Booktype user manual](https://sourcefabric.booktype.pro/booktype-24-for-authors-and-publishers/before-you-install/).
 
 Files for installation using Docker can be found in the [Booktype-docker](https://github.com/booktype/booktype-docker) repository.
+
+For local development, install the Python dependencies from `requirements/dev.txt` into a Python 3 virtual environment:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install -r requirements/dev.txt
+```
 
 
 More information
@@ -42,15 +62,36 @@ How to contribute
 Testing
 -----------------
 
-Booktype uses the [py.test](https://docs.pytest.org/en/latest/) testing framework with the [pytest-django](https://pytest-django.readthedocs.io/en/latest/) plugin. It makes the testing process easier, and also provides the ability to run ready-made django (unittest) tests.
+Booktype uses [pytest](https://docs.pytest.org/en/latest/) and `pytest-django`, and the repository also keeps a Django test entrypoint under `tests/`.
 
 To run tests:
 
-1. Open a terminal and activate the virtual environment (Booktype must be installed).
-2. Go to (cd command) instance root (folder with manage.py and pytest.ini file).
-3. Run the **py.test** command. 
-4. If you want pytest to print test coverage information, you should run **py.test --cov-report term-missing --cov=path/to/Booktype**. 
-You can read more about coverage here: [pytest-cov](https://pypi.python.org/pypi/pytest-cov)
+1. Activate a Python 3 virtual environment with `requirements/dev.txt` installed.
+2. Run the repository test script:
+
+   ```bash
+   cd tests
+   PATH="../.venv/bin:$PATH" ./start_tests.sh
+   ```
+
+3. Or run targeted Django tests directly:
+
+   ```bash
+   cd tests
+   PATH="../.venv/bin:$PATH" python manage.py test
+   ```
+
+4. For pytest-based runs from the project root:
+
+   ```bash
+   pytest
+   ```
+
+If you want pytest to print coverage information, run:
+
+```bash
+pytest --cov-report term-missing --cov=lib
+```
 
 
 License

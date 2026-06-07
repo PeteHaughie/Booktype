@@ -17,7 +17,7 @@
 import json
 
 from django import template
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.utils.translation import ugettext_lazy as _
 from django.contrib.staticfiles.templatetags.staticfiles import static
 
@@ -45,7 +45,7 @@ ACTIVITY_KIND_VERBOSE = {
 }
 
 
-@register.assignment_tag
+@register.simple_tag
 def verbose_activity(activity):
     """
     Template tag to check what kind of activity is the one coming
@@ -53,7 +53,7 @@ def verbose_activity(activity):
     fields to it.
     """
 
-    verbose = unicode(ACTIVITY_KIND_VERBOSE.get(activity.kind, None))
+    verbose = str(ACTIVITY_KIND_VERBOSE.get(activity.kind, None))
     default_image = static('core/img/chapter-default.png')
     link_url = None
     book = activity.book

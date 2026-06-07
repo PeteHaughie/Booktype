@@ -25,6 +25,7 @@ from django.conf import settings
 import booki.editor.signals
 from booki.editor import models
 from booki.utils.log import logBookHistory
+from booktype import constants
 from booktype.utils import config
 from .misc import booktype_slugify, get_default_book_status
 
@@ -96,20 +97,25 @@ def create_book(user, book_title, status=None, book_url=None):
     book.save()
 
     status_list = config.get_configuration('CHAPTER_STATUS_LIST')
+    if not isinstance(status_list, (list, tuple)):
+        status_list = constants.CHAPTER_STATUS_LIST
     n = len(status_list)
 
     default_status = status if status else get_default_book_status()
 
+    created_statuses = {}
+
     for status_elem in status_list:
-        status = models.BookStatus(
+        book_status = models.BookStatus(
             book=book, name=status_elem['name'],
             weight=n, color=status_elem['color']
         )
-        status.save()
+        book_status.save()
+        created_statuses[book_status.name] = book_status
         n -= 1
 
     # not use "not published" but first in the list maybe, or just status
-    book.status = models.BookStatus.objects.get(book=book, name=default_status)
+    book.status = created_statuses.get(default_status) or next(iter(created_statuses.values()))
     book.save()
 
     track_changes = config.get_configuration('BOOK_TRACK_CHANGES', False)
@@ -226,7 +232,7 @@ def set_book_cover(book, file_name):
 
         # If we have used book.cover.save we would end up with obsolete files  on disk
         book.cover = '%s%s.jpg' % (settings.COVER_IMAGE_UPLOAD_DIR, book.id)
-    except Exception, e:
+    except Exception as e:
         logger.exception(e)
 
 

@@ -23,6 +23,8 @@ from .views import (
     GroupDeleteView, RemoveBookView
 )
 
+app_name = 'portal'
+
 
 urlpatterns = [
     url(r'^$', FrontPageView.as_view(), name='frontpage'),

@@ -19,6 +19,8 @@ from django.conf.urls import url
 
 from .views import ImporterView, ImportToChapter
 
+app_name = 'importer'
+
 urlpatterns = [
     url(r'^_upload-book-file/$', login_required(ImporterView.as_view()), name='upload_book_file'),
     url(r'^_import-to-chapter/(?P<bookid>[\w\s\_\.\-\d]+)/(?P<chapter>[\w\s\_\.\-]+)/',

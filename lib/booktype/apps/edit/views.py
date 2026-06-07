@@ -7,7 +7,7 @@ import hashlib
 import logging
 import zipfile
 import difflib
-import StringIO
+from io import BytesIO
 import datetime
 import operator
 import mimetypes
@@ -20,7 +20,7 @@ from django.conf import settings
 from django.db import transaction
 from django.contrib import messages
 from django.contrib.auth.models import User
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.shortcuts import get_object_or_404
 from django.views.generic.list import ListView
@@ -801,10 +801,10 @@ class BookSettingsView(LoginRequiredMixin, views.SecurityMixin,
             else:
                 error, message = True, _('You have no permissions to execute this action.')
         except Exception as err:
-            print err
+            print(err)
             error, message = True, _('Unknown error while saving changes.')
 
-        return self.render_json_response({'message': unicode(message), 'error': error,
+        return self.render_json_response({'message': str(message), 'error': error,
                                           'updated_settings': updated_settings})
 
     def form_invalid(self, form):
@@ -1003,7 +1003,7 @@ class DownloadBookHistory(LoginRequiredMixin, DetailView):
         zip_name = '{}_history'.format(self.object.url_title)
         history_file_name = _get_name(self.history_mode)
 
-        zfile_content = StringIO.StringIO()
+        zfile_content = BytesIO()
         zfile = zipfile.ZipFile(zfile_content, 'w', zipfile.ZIP_STORED)
         zfile.writestr('{}'.format(history_file_name), content)
 
