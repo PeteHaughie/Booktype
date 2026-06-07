@@ -80,17 +80,17 @@ REDIS_PASSWORD = None
 
 LANGUAGE_CODE = 'en'
 
-MIDDLEWARE_CLASSES = (
+MIDDLEWARE = (
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.middleware.transaction.TransactionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'booktype.apps.core.middleware.StrictAuthentication',
     'booktype.apps.core.middleware.SecurityMiddleware',
 )
+MIDDLEWARE_CLASSES = MIDDLEWARE
 
 INSTALLED_APPS = (
     'django.contrib.auth',
@@ -116,6 +116,7 @@ INSTALLED_APPS = (
     'booktype.apps.edit',
     'booktype.apps.reader',
     'booktype.apps.account',
+    'booktype.apps.export',
 
     'booki.messaging',
 

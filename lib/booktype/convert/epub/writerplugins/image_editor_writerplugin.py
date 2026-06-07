@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 import os
 import ebooklib
-import StringIO
+from io import BytesIO
 import logging
 
 from lxml import etree
@@ -83,7 +83,7 @@ class ImageEditorWriterPlugin(BasePlugin):
             if os.path.isfile(edited_image_path):
 
                 # buffer for future epub image object
-                output_io = StringIO.StringIO()
+                output_io = BytesIO()
 
                 # save edited image to the buffer
                 with Image.open(edited_image_path) as im:

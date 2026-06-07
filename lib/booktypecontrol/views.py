@@ -19,7 +19,7 @@ import os
 import json
 import logging
 import sputnik
-import forms as control_forms
+from . import forms as control_forms
 from unipath import Path
 from datetime import datetime, timedelta, date
 import git
@@ -34,7 +34,7 @@ from django.contrib import messages
 from django.contrib.auth.models import User
 from django.http import HttpResponseRedirect
 from django.utils.translation import ugettext_lazy as _
-from django.core.urlresolvers import reverse, reverse_lazy
+from django.urls import reverse, reverse_lazy
 from django.core.mail import EmailMultiAlternatives
 
 from django.views.generic import TemplateView, FormView, ListView, View
@@ -222,7 +222,7 @@ class ControlCenterSettings(BaseCCView, FormView):
                 form.success_message or _('Successfully saved settings.')
             )
         except Exception as err:
-            print err
+            print(err)
             messages.warning(self.request,
                              _('Unknown error while saving changes.'))
         return super(ControlCenterSettings, self).form_valid(form)
@@ -473,7 +473,7 @@ class DeleteGroupView(BaseCCView, DeleteView):
         try:
             group.remove_group_images()
         except Exception as e:
-            print e
+            print(e)
 
         return super(DeleteGroupView, self).delete(request, *args, **kwargs)
 

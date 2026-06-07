@@ -35,7 +35,7 @@ class UserProfile(models.Model):
     mood = models.CharField(_('mood'), max_length=1000, blank=True, null=False, default='')
     image = models.ImageField(_('image'), upload_to=settings.PROFILE_IMAGE_UPLOAD_DIR, null=True, blank=True)
     description = models.CharField(_('description'), max_length=2500, blank=False, null=False, default='')
-    user = models.OneToOneField(User, verbose_name=_('user'), related_name='profile')
+    user = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name=_('user'), related_name='profile')
 
     def remove_image(self):
         self.image = None
@@ -45,7 +45,7 @@ class UserProfile(models.Model):
         try:
             os.remove('%s/%s%s.jpg' % (settings.MEDIA_ROOT, settings.PROFILE_IMAGE_UPLOAD_DIR, self.user.username))
         except Exception as err:
-            print err
+            print(err)
 
 
 class UserPassword(models.Model):
@@ -61,7 +61,7 @@ class UserPassword(models.Model):
     @ivar host: Client host.
     """
 
-    user = models.ForeignKey(User, unique=False, verbose_name=_("user"))
+    user = models.ForeignKey(User, on_delete=models.CASCADE, unique=False, verbose_name=_("user"))
     secretcode = models.CharField(_('secretcode'), max_length=30, blank=False, null=False)
     created = models.DateTimeField(_('created'), auto_now=True)
 

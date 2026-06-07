@@ -1,6 +1,6 @@
 from rest_framework import status
 
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 
 from booktype.tests import TestCase
 from booktype.tests.factory_models import UserFactory, BookFactory
@@ -19,7 +19,7 @@ class GroupDetailTest(TestCase):
         self.bookGroup = self.book.group
 
         # add members
-        self.bookGroup.members.add(1)
+        self.bookGroup.members.add(self.user)
 
     def tearDown(self):
         self.user.delete()

@@ -16,7 +16,7 @@
 
 import os.path
 import datetime
-import StringIO
+from io import BytesIO
 from email.MIMEImage import MIMEImage
 
 from django import template
@@ -189,7 +189,7 @@ class Command(BaseCommand):
                                     10 + (7 + text_size[0]) * (n + 1), image.size[1] - bottom_padding - 2),
                                    fill=(95, 158, 237))
 
-            output = StringIO.StringIO()
+            output = BytesIO()
             image.save(output, 'PNG')
 
             data = output.getvalue()

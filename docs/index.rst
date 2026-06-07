@@ -9,6 +9,7 @@ Welcome! This is the documentation for contributors to the Booktype project.
 .. toctree::
     :hidden:
 
+    api/index
     deployment/index
     development/index
 
@@ -62,6 +63,12 @@ Learn about the development and testing of Booktype:
   :doc:`Testing <development/testing>` |
   :doc:`Documenting <development/documenting>`
 
+API
+===
+
+* **Current surface:**
+  :doc:`API surface map <api/index>`
+
 Community
 =========
 
@@ -88,4 +95,3 @@ Indices and tables
 
 * :ref:`genindex`
 * :ref:`search`
-

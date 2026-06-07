@@ -7,7 +7,7 @@ from django.utils import timezone
 from django.contrib import messages
 from django.contrib.auth.models import User
 from django.views.generic import DeleteView
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.core.exceptions import PermissionDenied
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.utils.translation import ugettext_lazy as _
@@ -29,7 +29,7 @@ class GroupManipulation(PageView):
 
     def post(self, request, groupid):
         group = BookiGroup.objects.get(url_name=groupid)
-        if request.user.is_authenticated():
+        if request.user.is_authenticated:
             if "task" not in request.POST:
                 return views.ErrorPage(request, "errors/500.html")
             if request.POST["task"] == "join-group":
@@ -66,7 +66,7 @@ class FrontPageView(views.SecurityMixin, PageView):
         b_query = Book.objects.all()
 
         if not self.request.user.is_superuser:
-            if self.request.user.is_authenticated():
+            if self.request.user.is_authenticated:
                 b_query = b_query.filter(Q(hidden=False) | Q(owner=self.request.user))
             else:
                 b_query = b_query.filter(hidden=False)
@@ -341,7 +341,7 @@ class GroupDeleteView(LoginRequiredMixin, DeleteView):
             try:
                 group.remove_group_images()
             except Exception as e:
-                print e
+                print(e)
 
             messages.success(self.request, _('Group successfully deleted.'))
         return super(GroupDeleteView, self).delete(request, *args, **kwargs)
@@ -396,7 +396,7 @@ class BooksPageView(views.SecurityMixin, PageView):
 
         b_query = Book.objects.all()
         if not self.request.user.is_superuser:
-            if self.request.user.is_authenticated():
+            if self.request.user.is_authenticated:
                 b_query = b_query.filter(Q(hidden=False) | Q(owner=self.request.user))
             else:
                 b_query = b_query.filter(hidden=False)
@@ -422,7 +422,7 @@ class AddBooksView(PageView):
     template_name = "portal/portal_add_book_modal.html"
 
     def post(self, request, groupid):
-        if request.user.is_authenticated():
+        if request.user.is_authenticated:
             if "task" not in request.POST:
                 return views.ErrorPage(request, "errors/500.html")
 
@@ -449,7 +449,7 @@ class RemoveBookView(LoginRequiredMixin, PageView):
     def post(self, request, groupid, bookid):
         logger = logging.getLogger('booktype')
         try:
-            if request.user.is_authenticated():
+            if request.user.is_authenticated:
                 book_url = bookid
                 book = Book.objects.get(url_title=book_url)
                 book.group = None

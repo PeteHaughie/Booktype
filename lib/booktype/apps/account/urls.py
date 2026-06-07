@@ -27,12 +27,19 @@ from .views import (
 # https://docs.djangoproject.com/en/1.10/ref/settings/#std:setting-LOGOUT_REDIRECT_URL
 logout_context = {'LOGOUT_REDIRECT_URL': getattr(settings, 'LOGOUT_REDIRECT_URL', None)}
 
+app_name = 'accounts'
+
 urlpatterns = [
     url(r'^signin/$', SignInView.as_view(), name='signin'),
 
-    url(r'^signout/$', auth_views.logout, {
-        'template_name': '/account/signout.html',
-        'extra_context': logout_context}, name='signout'),
+    url(
+        r'^signout/$',
+        auth_views.LogoutView.as_view(
+            template_name='/account/signout.html',
+            extra_context=logout_context,
+        ),
+        name='signout',
+    ),
 
     url(r'^forgot_password/$', ForgotPasswordView.as_view(), name='forgotpassword'),
     url(r'^forgot_password/enter/$', ForgotPasswordEnterView.as_view(), name='forgotpasswordenter'),

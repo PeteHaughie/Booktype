@@ -17,6 +17,8 @@
 from django.conf.urls import url
 from . import views as cc_views
 
+app_name = 'control_center'
+
 
 urlpatterns = [
     url(r'^$', cc_views.ControlCenterView.as_view(), name='frontpage'),

@@ -12,7 +12,7 @@ from django.template.smartif import Literal
 from django.template.defaulttags import TemplateIfParser, IfNode
 
 from django.contrib.auth import models as auth_models
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.conf import settings
 
 from booki.editor import models
@@ -36,8 +36,12 @@ def tag_username(user):
             it will return username.
     """
 
+    is_authenticated = getattr(user, 'is_authenticated', False)
+    if callable(is_authenticated):
+        is_authenticated = is_authenticated()
+
     name = user.username
-    if user.is_authenticated():
+    if is_authenticated:
         if user.first_name.strip() != '':
             name = user.first_name
     else:
@@ -95,7 +99,7 @@ class FormatBooktypeNode(template.Node):
                 elem.text = ''
                 elem.insert(0, a)
 
-        content = etree.tostring(tree, method='html', encoding='utf-8', xml_declaration=False)
+        content = etree.tostring(tree, method='html', encoding='unicode', xml_declaration=False)
         content = content.replace('<html><body>', '').replace('</body></html>', '')
 
         return content
@@ -315,7 +319,7 @@ def order_by(queryset, order_field):
     return queryset.order_by(order_field)
 
 
-@register.assignment_tag(takes_context=True)
+@register.simple_tag(takes_context=True)
 def has_perm(context, permission_string):
     """Checks if a given user has a specific permission.
 

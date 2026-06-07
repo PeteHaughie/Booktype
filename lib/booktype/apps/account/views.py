@@ -30,7 +30,7 @@ from django.db import IntegrityError
 from django.contrib import auth, messages
 from django.core.mail import EmailMessage
 from django.contrib.auth.models import User
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 from django.shortcuts import render, redirect
 from django.views.generic import DetailView, View
 from django.core.exceptions import PermissionDenied
@@ -158,13 +158,13 @@ class DashboardPageView(SecurityMixin, BasePageView, DetailView):
                 context['is_book_limit'] = False
 
         # change title in case of not authenticated user
-        if not current_user.is_authenticated() or \
+        if not current_user.is_authenticated or \
            self.object != current_user:
             context['title'] = _('User profile')
             context['page_title'] = _('User profile')
 
         # Getting context variables for the form to invite users
-        if current_user.is_authenticated():
+        if current_user.is_authenticated:
             initial = {
                 'message': getattr(settings, 'BOOKTYPE_DEFAULT_INVITE_MESSAGE', '')
             }
@@ -207,8 +207,8 @@ class CreateBookView(LoginRequiredMixin, SecurityMixin, BaseCreateView):
         data = request.POST
         book = create_book(request.user, data.get('title'))
 
-        license = License.objects.get(abbrevation=data.get('license'))
-        language = Language.objects.get(abbrevation=data.get('language'))
+        license = License.objects.filter(abbrevation=data.get('license')).order_by('pk').first()
+        language = Language.objects.filter(abbrevation=data.get('language')).order_by('pk').first()
 
         # STEP 1: Details
         book.author = data.get('author')
@@ -301,7 +301,7 @@ class UserSettingsPage(LoginRequiredMixin, BasePageView, UpdateView):
     def dispatch(self, request, *args, **kwargs):
         dispatch_super = super(UserSettingsPage, self).dispatch(request, *args, **kwargs)
 
-        if not request.user.is_authenticated():
+        if not request.user.is_authenticated:
             return dispatch_super
 
         if request.user.username == kwargs['username'] or \
@@ -560,7 +560,7 @@ class SignInView(PageView):
     def get(self, request):
         signed_data = request.GET.get('data', None)
 
-        if request.user.is_authenticated() and signed_data:
+        if request.user.is_authenticated and signed_data:
             assign_invitation(request.user, signing.loads(signed_data))
             return HttpResponseRedirect(reverse('portal:frontpage'))
 

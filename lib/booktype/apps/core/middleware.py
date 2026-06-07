@@ -1,11 +1,12 @@
 from rest_framework.response import Response as RestResponse
 
 from django.contrib.auth import logout
+from django.utils.deprecation import MiddlewareMixin
 
 from booktype.utils.security import Security, get_security
 
 
-class SecurityMiddleware(object):
+class SecurityMiddleware(MiddlewareMixin):
 
     def process_template_response(self, request, response):
 
@@ -27,8 +28,8 @@ class SecurityMiddleware(object):
         return response
 
 
-class StrictAuthentication(object):
+class StrictAuthentication(MiddlewareMixin):
 
     def process_view(self, request, view_func, view_args, view_kwargs):
-        if request.user.is_authenticated() and not request.user.is_active:
+        if request.user.is_authenticated and not request.user.is_active:
             logout(request)

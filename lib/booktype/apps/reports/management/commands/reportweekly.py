@@ -14,7 +14,7 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with Booktype.  If not, see <http://www.gnu.org/licenses/>.
 
-import StringIO
+from io import BytesIO
 import os.path
 import datetime
 from email.MIMEImage import MIMEImage
@@ -208,7 +208,7 @@ class Command(BaseCommand):
             for d in range(8):
                 _day(d)
 
-            output = StringIO.StringIO()
+            output = BytesIO()
 
             image.save(output, 'PNG')
             data = output.getvalue()

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import uuid
-import StringIO
+from io import BytesIO
 
 try:
     import Image
@@ -15,8 +15,8 @@ from booktype.utils.misc import import_from_string
 
 
 def convert_image(image_type, content):
-    img = Image.open(StringIO.StringIO(content.read()))
-    out = StringIO.StringIO()
+    img = Image.open(BytesIO(content.read()))
+    out = BytesIO()
 
     img.save(out, format='PNG')
     data = out.getvalue()
@@ -36,7 +36,7 @@ def get_importer_class():
     return ImporterClass
 
 
-class DocHeaderContext(object, HeaderContext):
+class DocHeaderContext(HeaderContext):
 
     def is_header(self, elem, font_size, node, style=None):
         """

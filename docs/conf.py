@@ -40,7 +40,7 @@ extensions = [
     'sphinx.ext.todo'
 ]
 
-extlinks = {'repo': ('https://github.com/booktype/Booktype/tree/master/%s', ' ')}
+extlinks = {'repo': ('https://github.com/booktype/Booktype/tree/master/%s', '%s')}
 
 # Add any paths that contain templates here, relative to this directory.
 templates_path = ['_templates']

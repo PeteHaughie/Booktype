@@ -23,6 +23,8 @@ from .views import (
     PublishedBookView, PermissionsView
 )
 
+app_name = 'reader'
+
 urlpatterns = [
     url(r'^$', PublishedBookView.as_view(), name='published_book'),
     url(r'^_info/$', InfoPageView.as_view(), name='infopage'),

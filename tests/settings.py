@@ -13,6 +13,32 @@ BOOKTYPE_ROOT = BASE_DIR.parent
 
 STATIC_ROOT = BASE_DIR.parent.child("static")
 STATIC_URL = '{}/static/'.format(BOOKTYPE_URL)
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.i18n',
+                'django.template.context_processors.media',
+                'django.template.context_processors.static',
+                'django.template.context_processors.tz',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.csrf',
+            ],
+        },
+    },
+]
+
+STATICFILES_FINDERS = (
+    'django.contrib.staticfiles.finders.FileSystemFinder',
+    'django.contrib.staticfiles.finders.AppDirectoriesFinder',
+    'compressor.finders.CompressorFinder',
+)
 
 DATA_ROOT = BASE_DIR.parent.child("data")
 DATA_URL = '{}/data/'.format(BOOKTYPE_URL)
@@ -73,16 +99,16 @@ REDIS_PORT = 6379
 REDIS_DB = 0
 REDIS_PASSWORD = None
 
-MIDDLEWARE_CLASSES = (
+MIDDLEWARE = (
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.middleware.transaction.TransactionMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'booktype.apps.core.middleware.SecurityMiddleware',
 )
+MIDDLEWARE_CLASSES = MIDDLEWARE
 
 INSTALLED_APPS = (
     'django.contrib.auth',
@@ -93,6 +119,7 @@ INSTALLED_APPS = (
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'compressor',
     'django_celery_results',
 
     # list of booki apps
@@ -112,6 +139,7 @@ INSTALLED_APPS = (
     'booktype.apps.edit',
     'booktype.apps.reader',
     'booktype.apps.account',
+    'booktype.apps.export',
     'booktype.apps.themes',
 
     'booki.messaging',
@@ -180,9 +208,33 @@ LOGGING = {
 # except config.ConfigurationError:
 #    BOOKTYPE_CONFIG = {}
 
+CHAPTER_STATUS_LIST = [
+    {'name': 'new', 'color': 'color0'},
+    {'name': 'needs_review', 'color': 'color1'},
+    {'name': 'approved', 'color': 'color2'},
+]
+CHAPTER_STATUS_DEFAULT = 'new'
+
+BOOKTYPE_BOOKS_PER_USER = {
+    'limit_global': -1,
+    'limit_by_user': [],
+}
+
 BOOKTYPE_NAME = BOOKTYPE_SITE_NAME
 BOOKI_NAME = BOOKTYPE_NAME
 BOOKI_ROOT = BOOKTYPE_ROOT
 BOOKI_URL = BOOKTYPE_URL
 THIS_BOOKI_SERVER = THIS_BOOKTYPE_SERVER
 BOOKI_MAINTENANCE_MODE = False
+
+BOOKTYPE_DEFAULT_ROLES = {
+    'anonymous_users': [
+        'reader.can_view_full_page',
+        'reader.can_view_draft'
+    ],
+    'registered_users': [
+        'reader.can_view_full_page',
+        'reader.can_view_draft',
+        'account.can_upload_book',
+    ]
+}
